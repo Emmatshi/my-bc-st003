@@ -25,19 +25,34 @@ style = st.sidebar.selectbox(
 # --- Main content ---
 topic = st.text_input("Enter a blog topic")
 
-if st.button("Generate ✨"):
-    if not topic.strip():
-        st.warning("Please enter a topic.")
-    else:
-        with st.spinner("Generating your blog post..."):
-            result = generate_blog_post(
-                topic=topic,
-                tone=tone.lower(),
-                length=length.lower(),
-                style=style.lower(),
-            )
-            st.markdown(result)
-if st.button("Clear"):
-    st.experimental_rerun()
+if "result" not in st.session_state:
+    st.session_state.result = ""
+
+col1, col2 = st.columns(2)
+
+with col1:
+    if st.button("Generate ✨"):
+        if not topic.strip():
+            st.warning("Please enter a topic.")
+        else:
+            with st.spinner("Generating your blog post..."):
+                st.session_state.result = generate_blog_post(
+                    topic=topic,
+                    tone=tone.lower(),
+                    length=length.lower(),
+                    style=style.lower(),
+                )
+
+with col2:
+    if st.button("Reset 🔄"):
+        st.session_state.topic_input = ""
+        st.session_state.result = ""
+
+        
+if st.session_state.result:
+    st.markdown(st.session_state.result)
+
+
+    
 
 
