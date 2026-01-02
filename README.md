@@ -2,7 +2,7 @@
 
 ## 🚀 Live App
 
-👉 **Try it here:** https://my-bc-st003.streamlit.app
+👉 **Try it here:** https://my-bc-st003-wa9ovfgcqeg8j3uqdrjtnw.streamlit.app/
 
 ## 📝 Blog Post Generator
 
