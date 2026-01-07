@@ -1,5 +1,8 @@
 import streamlit as st
-from my_bc_st003.generator import generate_blog_post
+
+st.title("📝 Blog Post Generator")
+st.caption("Generate structured blog posts using an AI model")
+
 
 st.set_page_config(page_title="my-bc-st003", layout="wide")
 st.title("📝 Blog Post Generator")
