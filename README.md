@@ -1,13 +1,34 @@
 # my-bc-st003
 
-## 🚀 Live App
+# 📝 Blog Post Generator
 
-👉 **Try it here:** https://my-bc-st003-wa9ovfgcqeg8j3uqdrjtnw.streamlit.app/
+[![CI](https://github.com/Emmatshi/my-bc-st003/actions/workflows/ci.yml/badge.svg)](https://github.com/Emmatshi/my-bc-st003/actions/workflows/ci.yml)
 
-## 📝 Blog Post Generator
+A Streamlit application that generates structured blog posts using
+a large language model based on user-defined parameters.
 
-A Streamlit app that generates blog posts using OpenAI and LangChain.
-Users can control tone, length, and writing style from the UI.
+## ✨ Features
+
+-   Generates structured blog posts from a topic
+-   Customizable tone, length, and writing style
+-   Clean separation of UI and LLM logic
+-   Secure OpenAI API key handling
+-   CI-validated project structure
+
+## 🏃 Run Locally
+
+### Prerequisites
+
+-   Python 3.11
+-   Poetry
+
+### Setup
+
+`````bash
+git clone https://github.com/Emmatshi/my-bc-st003.git
+cd my-bc-st003
+poetry install
+
 
 ## 🧱 Architecture
 
@@ -61,4 +82,4 @@ Optional but recommended:
 
 
 
-````
+`````
