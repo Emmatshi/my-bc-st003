@@ -1,18 +1,33 @@
 import streamlit as st
+from my_bc_st003.generator import generate_blog_post
 
-st.title("📝 Blog Post Generator")
-st.caption("Generate structured blog posts using an AI model")
+# -----------------------------
+# Page configuration
+# -----------------------------
+st.set_page_config(
+    page_title="Blog Post Generator",
+    layout="wide",
+)
 
+# -----------------------------
+# Safety guard for API key
+# -----------------------------
+if "OPENAI_API_KEY" not in st.secrets:
+    st.error(
+        "Missing OpenAI API key.\n\n"
+        "- Local: add it to `.streamlit/secrets.toml`\n"
+        "- Cloud: add it in App Settings → Secrets"
+    )
+    st.stop()
 
-st.set_page_config(page_title="my-bc-st003", layout="wide")
-st.title("📝 Blog Post Generator")
-
-# --- Sidebar controls ---
+# -----------------------------
+# Sidebar controls
+# -----------------------------
 st.sidebar.header("Generation Settings")
 
 tone = st.sidebar.selectbox(
     "Tone",
-    ["Professional", "Casual", "Friendly", "Persuasive"],
+    ["Professional", "Casual", "Technical", "Friendly"],
 )
 
 length = st.sidebar.selectbox(
@@ -22,40 +37,63 @@ length = st.sidebar.selectbox(
 
 style = st.sidebar.selectbox(
     "Style",
-    ["Blog", "Tutorial", "Marketing", "Storytelling"],
+    ["Blog", "Article", "Tutorial"],
 )
 
-# --- Main content ---
-topic = st.text_input("Enter a blog topic")
+# -----------------------------
+# Main UI
+# -----------------------------
+st.title("📝 Blog Post Generator")
+st.caption("Generate structured blog posts using an AI model")
 
-if "result" not in st.session_state:
-    st.session_state.result = ""
+topic = st.text_input(
+    "Enter a blog topic",
+    placeholder="e.g. How AI is transforming software development",
+)
 
+# -----------------------------
+# Action buttons
+# -----------------------------
 col1, col2 = st.columns(2)
 
 with col1:
-    if st.button("Generate ✨"):
-        if not topic.strip():
-            st.warning("Please enter a topic.")
-        else:
-            with st.spinner("Generating your blog post..."):
-                st.session_state.result = generate_blog_post(
-                    topic=topic,
-                    tone=tone.lower(),
-                    length=length.lower(),
-                    style=style.lower(),
-                )
+    generate_clicked = st.button(
+        "✨ Generate",
+        use_container_width=True,
+        disabled=not topic.strip(),
+    )
 
 with col2:
-    if st.button("Reset 🔄"):
-        st.session_state.topic_input = ""
-        st.session_state.result = ""
+    reset_clicked = st.button(
+        "🔄 Reset",
+        use_container_width=True,
+    )
 
-        
-if st.session_state.result:
-    st.markdown(st.session_state.result)
+# -----------------------------
+# Reset logic
+# -----------------------------
+if reset_clicked:
+    st.session_state.pop("result", None)
+    st.experimental_rerun()
 
+# -----------------------------
+# Generation logic
+# -----------------------------
+if generate_clicked:
+    with st.spinner("Generating blog post..."):
+        result = generate_blog_post(
+            topic=topic,
+            tone=tone,
+            length=length,
+            style=style,
+        )
+        st.session_state["result"] = result
 
-    
-
-
+# -----------------------------
+# Output section
+# -----------------------------
+if "result" in st.session_state:
+    st.subheader("📝 Generated Blog Post")
+    st.write(st.session_state["result"])
+else:
+    st.info("Generated blog content will appear here.")
